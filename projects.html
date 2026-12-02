@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerex Maderal | Projects & Achievements</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">Walang kanin bossing<span>.</span></a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+    <nav id="navigation">
+        <a href="index.html">Home</a>
+        <a href="skills.html">Skills</a>
+        <a href="activities.html">Activities</a>
+        <a href="projects.html">Projects & Achievements</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <a href="contact.html" class="nav-button">Let's Connect ↗</a>
+</header>
+
+<main>
+    <!-- PROJECTS SECTION -->
+    <section class="content container" id="projects">
+        <div class="eyebrow">04 / SELECTED WORKS</div>
+        <h2 class="section-title">My <span>Projects.</span></h2>
+        <p class="section-description">
+            Projects that demonstrate my learning, creativity,
+            and experience in software and web development.
+        </p>
+        <div class="project-grid" id="projectGrid"></div>
+    </section>
+
+    <!-- CERTIFICATES SECTION -->
+    <section class="content container" id="certificates">
+        <div class="eyebrow">05 / MILESTONES</div>
+        <h2 class="section-title">Certificates & <span>Achievements.</span></h2>
+        <p class="section-description">
+            Certificates, recognitions, training, and achievements.
+        </p>
+        <div class="certificate-grid" id="certificateGrid"></div>
+    </section>
+</main>
+
+<footer class="container">
+    <div class="logo">PORTFOLIO<span>.</span></div>
+    <p>© <span id="year"></span> Jerex Maderal. All rights reserved.</p>
+    <button class="admin-button" onclick="openAdmin()">Admin Dashboard ↗</button>
+</footer>
+
+<!-- MODALS (Copy same modals from activities.html so Admin works here too) -->
+<div class="modal" id="detailsModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal('detailsModal')">×</button>
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+<div class="modal" id="adminModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal('adminModal')">×</button>
+        <div class="eyebrow">PORTFOLIO MANAGEMENT</div>
+        <h2 class="section-title">Admin <span>Dashboard.</span></h2>
+        <form class="admin-form" id="adminForm">
+            <input type="hidden" id="editId">
+            <label>Content Type
+                <select id="contentType">
+                    <option value="activities">Activity</option>
+                    <option value="projects">Project</option>
+                    <option value="certificates">Certificate / Achievement</option>
+                </select>
+            </label>
+            <label>Title <input id="itemTitle" required></label>
+            <label>Category / Subject <input id="itemCategory"></label>
+            <label>Description <textarea id="itemDescription" rows="3"></textarea></label>
+            <label>Date Completed <input type="date" id="itemDate"></label>
+            <label>Technologies Used <input id="itemTech"></label>
+            <label>Image / Screenshot <input type="file" id="itemImage" accept="image/*"></label>
+            <label>Document Attachment <input type="file" id="itemFile"></label>
+            <button type="submit" class="btn primary">Save Content</button>
+            <button type="button" class="btn secondary" onclick="resetForm()">Clear Form</button>
+        </form>
+        <h3>Manage Content</h3>
+        <div class="admin-list" id="adminList"></div>
+        <button class="btn secondary" onclick="exportBackup()">Export Backup</button>
+        <label class="btn secondary">
+            Import Backup
+            <input type="file" accept=".json" hidden onchange="importBackup(event)">
+        </label>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
